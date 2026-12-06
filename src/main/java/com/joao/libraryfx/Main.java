@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -15,6 +16,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 @SuppressWarnings({"unchecked", "rawtypes"})
 public class Main extends Application {
@@ -53,12 +56,16 @@ public class Main extends Application {
         label.setFont(Font.font("Lucida Grande", FontPosture.REGULAR, 30));
         label.setPadding(new Insets(20, 0, 10, 10));
 
-        group.getChildren().addAll(label, vbox);
+        Button button = new Button("Export CSV");
+        button.setLayoutX(575);
+        button.setLayoutY(25);
+
+        group.getChildren().addAll(label, vbox, button);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Library System with JavaFX");
         primaryStage.show();
     }
-    public static void main(String[] args){
+    public static void main(String[] args) {
         launch(args);
     }
 }
