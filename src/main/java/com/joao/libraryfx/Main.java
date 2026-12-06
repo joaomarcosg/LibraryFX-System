@@ -4,6 +4,8 @@ import com.joao.libraryfx.products.Product;
 import com.joao.libraryfx.repository.ProductsRepository;
 import javafx.application.Application;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -59,6 +61,16 @@ public class Main extends Application {
         Button button = new Button("Export CSV");
         button.setLayoutX(575);
         button.setLayoutY(25);
+        button.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                try {
+                    new Exporter().toCSV(products);
+                } catch (IOException e) {
+                    System.out.println("Error to export: " + e);
+                }
+            }
+        });
 
         group.getChildren().addAll(label, vbox, button);
         primaryStage.setScene(scene);
