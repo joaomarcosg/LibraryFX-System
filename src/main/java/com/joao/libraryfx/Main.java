@@ -61,22 +61,22 @@ public class Main extends Application {
         Button button = new Button("Export CSV");
         button.setLayoutX(575);
         button.setLayoutY(25);
-        button.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent event) {
-                try {
-                    new Exporter().toCSV(products);
-                } catch (IOException e) {
-                    System.out.println("Error to export: " + e);
-                }
-            }
-        });
+        button.setOnAction(event -> exportToCSV(products));
 
         group.getChildren().addAll(label, vbox, button);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Library System with JavaFX");
         primaryStage.show();
     }
+
+    private void exportToCSV(ObservableList<Product> products) {
+        try {
+            new Exporter().toCSV(products);
+        } catch (IOException e) {
+            System.out.println("Error to export: " + e);
+        }
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
